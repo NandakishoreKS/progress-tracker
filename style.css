@@ -1,0 +1,115 @@
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:40px;
+  font-family:"Poppins",Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  color:var(--text);
+}
+
+/* Light / Dark */
+:root{
+  --card:rgba(255,255,255,.82);
+  --border:#e6e8f2;
+  --text:#222;
+  --muted:#666;
+}
+body.dark{
+  --card:rgba(22,26,38,.88);
+  --border:#2d3446;
+  --text:#e8ecff;
+  --muted:#9aa6c2;
+}
+
+/* Static Background */
+.background{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 20% 20%, #cfe2ff 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, #ffe0f4 0%, transparent 55%),
+    radial-gradient(circle at 30% 80%, #e1fff1 0%, transparent 55%),
+    linear-gradient(120deg,#b6c7ff,#ffe6ff,#d8fff1);
+}
+
+/* Card */
+.container{
+  width:900px;
+  background:var(--card);
+  border-radius:22px;
+  padding:28px 32px;
+  border:1px solid rgba(255,255,255,.45);
+  backdrop-filter:blur(16px);
+  box-shadow:0 30px 70px rgba(0,0,0,.18);
+}
+
+header{text-align:center}
+.subtitle{color:var(--muted)}
+.header-actions{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.theme-toggle,.settings-btn{
+  padding:8px 14px;border-radius:10px;
+  border:1px solid var(--border);background:var(--card)
+}
+
+/* Form */
+.entry-form{border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+input,textarea,select{
+  width:100%;padding:12px;margin-top:8px;border-radius:12px;
+  border:1px solid var(--border);background:var(--card)
+}
+.btn-primary{margin-top:10px;padding:12px;border-radius:12px;border:none;background:#6b7cff;color:#fff}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+
+/* Entries */
+.entry{border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
+.mood-tag{padding:6px 10px;border-radius:10px;font-size:12px}
+.empty{text-align:center;color:var(--muted)}
+
+/* Mood colors */
+.happy{background:#ffecc8}
+.calm{background:#dff3ff}
+.productive{background:#d9ffe3}
+.tired{background:#f2e4ff}
+.stressed{background:#ffd6d6}
+
+.actions{display:flex;gap:8px}
+.edit-btn{background:#e6ecff;border:none;padding:8px 10px;border-radius:10px}
+.delete-btn{background:#ffe2e2;border:none;padding:8px 10px;border-radius:10px}
+
+/* 🔐 Lock Screen */
+#lockScreen{
+  position:fixed;inset:0;background:radial-gradient(circle,#0b0f1d,#02030a);
+  display:flex;justify-content:center;align-items:center;z-index:9999
+}
+.lock-card{
+  background:rgba(255,255,255,.1);padding:26px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px);
+  width:320px;color:#fff;text-align:center
+}
+.lock-card input,.lock-card button{width:100%;padding:10px;margin-top:10px;border-radius:10px;border:none}
+#lockMsg,#passMsg{color:#ffb4b4;font-size:13px}
+
+/* ⚙️ SETTINGS WINDOW */
+.settings-window{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);
+  display:flex;justify-content:center;align-items:center;
+  z-index:9998;
+}
+.settings-card{
+  background:var(--card);border-radius:18px;border:1px solid var(--border);
+  padding:18px;width:420px;max-width:95%;backdrop-filter:blur(10px)
+}
+.settings-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.close-btn{border:none;background:#ffdddd;padding:6px 10px;border-radius:10px;cursor:pointer}
+.settings-card hr{margin:10px 0;border:none;border-top:1px solid var(--border)}
+.hidden{display:none}
+
+/* 📱 Responsive */
+@media(max-width:600px){
+  body{padding:16px}
+  .container{padding:18px}
+  .toolbar{flex-direction:column}
+}

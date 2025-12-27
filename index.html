@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Progress Tracker</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+
+  <!-- 🔐 Password Lock -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <h2>🔐 Enter Password</h2>
+      <input type="password" id="unlockInput" placeholder="Password">
+      <button onclick="unlock()">Unlock</button>
+      <p id="lockMsg"></p>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="background"></div>
+
+  <div class="container">
+
+    <header>
+      <h1>Daily Progress Tracker</h1>
+      <p class="subtitle">Reflect • Track • Improve</p>
+
+      <div class="header-actions">
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+        <button class="settings-btn" onclick="openSettings()">⚙️ Settings</button>
+      </div>
+    </header>
+
+    <!-- Entry Form -->
+    <div class="entry-form">
+      <input id="title" type="text" placeholder="Title (e.g., Workout, Study, Project)">
+      <textarea id="details" rows="3" placeholder="Write what happened today..."></textarea>
+
+      <select id="mood"></select>
+
+      <button class="btn-primary" onclick="saveEntry()">Save Entry</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search..." oninput="renderEntries()">
+      <input type="date" id="calendar" onchange="renderEntries()">
+      <button onclick="clearCalendar()">Clear Date</button>
+    </div>
+
+    <h3>Calendar Timeline</h3>
+    <div id="entries"></div>
+
+    <h3>Progress Stats</h3>
+    <canvas id="moodChart"></canvas>
+
+  </div>
+
+  <!-- ⚙️ SETTINGS WINDOW (SEPARATE MODAL) -->
+  <div id="settingsWindow" class="settings-window hidden">
+    <div class="settings-card">
+      <div class="settings-header">
+        <h2>⚙️ Settings</h2>
+        <button class="close-btn" onclick="closeSettings()">✖</button>
+      </div>
+
+      <label>Default Theme</label>
+      <select id="defaultTheme" onchange="saveSettings()">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+
+      <label>Default Mood</label>
+      <select id="defaultMood" onchange="saveSettings()">
+        <option value="😊 Happy">😊 Happy</option>
+        <option value="😌 Calm">😌 Calm</option>
+        <option value="💪 Productive">💪 Productive</option>
+        <option value="😔 Tired">😔 Tired</option>
+        <option value="😡 Stressed">😡 Stressed</option>
+      </select>
+
+      <label>
+        <input type="checkbox" id="autoSaveToggle" onchange="saveSettings()">
+        Enable Auto-Save
+      </label>
+
+      <label>⏳ Auto-Lock Timeout (minutes)</label>
+      <input type="number" id="lockTime" min="1" onchange="saveSettings()">
+
+      <hr>
+
+      <h4>🔑 Change Password</h4>
+      <input type="password" id="currentPass" placeholder="Current password">
+      <input type="password" id="newPass" placeholder="New password">
+      <button onclick="changePassword()">Update Password</button>
+      <p id="passMsg"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
